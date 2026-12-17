@@ -1,0 +1,26 @@
+RUN SUMMARY
+==========
+
+Dataset: Statlog German Credit, 1,000 records.
+Split: stratified 75% training / 25% test; random seed 42.
+Classifier: Logistic Regression.
+Mitigation: Reweighing, applied separately to sex and age.
+Positive outcome: predicted good credit.
+
+Performance:
+Sex baseline: accuracy 0.720, F1 0.806, ROC-AUC 0.763, cost-weighted error 0.920.
+Sex reweighed: accuracy 0.724, F1 0.809, ROC-AUC 0.765, cost-weighted error 0.916.
+Age baseline: accuracy 0.720, F1 0.806, ROC-AUC 0.763, cost-weighted error 0.920.
+Age reweighed: accuracy 0.732, F1 0.815, ROC-AUC 0.765, cost-weighted error 0.908.
+
+Fairness:
+Sex SPD: -0.018 baseline; -0.024 reweighed.
+Sex DIR: 0.975 baseline; 0.968 reweighed.
+Sex EOD: -0.030 baseline; -0.038 reweighed.
+Sex AOD: 0.005 baseline; 0.001 reweighed.
+Age SPD: -0.084 baseline; -0.063 reweighed.
+Age DIR: 0.888 baseline; 0.917 reweighed.
+Age EOD: -0.242 baseline; -0.200 reweighed.
+Age AOD: 0.004 baseline; 0.025 reweighed.
+
+Interpretation: Reweighing improved several age-related measures but not AOD. Sex selection-rate parity and EOD slightly worsened, although AOD improved. These results demonstrate metric trade-offs, not a universal fairness improvement.
